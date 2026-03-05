@@ -170,3 +170,96 @@ body {
   text-align: center;
   min-height: 20px; /* Mantém o alinhamento mesmo quando não há treino */
 }
+
+/* --- EXERCISE LIST --- */
+.exercise-list {
+  list-style: none;
+  margin-bottom: 20px;
+}
+
+.exercise-item {
+  background-color: var(--surface-color);
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: 0.2s ease;
+}
+
+.exercise-item:active {
+  border-color: var(--primary-red);
+  background-color: #262626;
+}
+
+.exercise-name {
+  font-weight: 600;
+  font-size: 1rem;
+  max-width: 75%;
+}
+
+.exercise-sets {
+  color: var(--primary-red);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+/* --- MODAL (POPUP PARA O GIF) --- */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: var(--bg-color);
+  padding: 20px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  border: 2px solid var(--primary-red);
+  position: relative;
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-image-container {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.modal-image-container img {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 8px;
+}

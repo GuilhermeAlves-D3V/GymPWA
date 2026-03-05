@@ -1,5 +1,5 @@
 // A simple service worker to cache files for offline use
-const CACHE_NAME = 'iron-app-v1';
+const CACHE_NAME = 'gym-app-v1';
 const urlsToCache = [
   './',
   './index.html',

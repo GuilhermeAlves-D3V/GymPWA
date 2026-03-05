@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Not Found | Iron App</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    .error-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh; /* Ocupa a altura toda do ecrã */
+      text-align: center;
+      padding: 20px;
+    }
+
+    .error-code {
+      font-size: 8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1;
+      text-shadow: 2px 2px 10px rgba(229, 57, 53, 0.3); /* Ligeiro brilho vermelho */
+    }
+
+    .error-message {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      max-width: 300px;
+    }
+
+    .btn-link {
+      text-decoration: none; /* Tira o sublinhado do link */
+      display: inline-block;
+      width: auto;
+    }
+  </style>
+</head>
+<body>
+
+<div class="error-container">
+  <h1 class="error-code text-red">404</h1>
+  <h2 style="margin-bottom: 10px;">Wrong Form!</h2>
+  <p class="error-message">Looks like you wandered out of the gym. This page doesn't exist.</p>
+
+  <a href="index.html" class="btn btn-link">Back to Workout</a>
+</div>
+
+</body>
+</html>

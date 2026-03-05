@@ -1,0 +1,172 @@
+:root {
+  --bg-color: #0d0d0d;
+  --surface-color: #1a1a1a;
+  --primary-red: #e53935;
+  --primary-red-hover: #b71c1c;
+  --text-main: #ffffff;
+  --text-muted: #888888;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.text-red {
+  color: var(--primary-red);
+}
+
+.app-header {
+  padding: 20px;
+  text-align: center;
+  background-color: var(--surface-color);
+  border-bottom: 2px solid var(--primary-red);
+}
+
+#app-container {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Workout Selection Grid */
+.workout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.workout-card {
+  background-color: var(--surface-color);
+  padding: 20px;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: 0.2s ease;
+}
+
+.workout-card:active {
+  border-color: var(--primary-red);
+  background-color: #262626;
+}
+
+/* Active Workout UI */
+.active-workout-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn-back {
+  background: none;
+  color: var(--text-muted);
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Timer UI */
+.timer-container {
+  text-align: center;
+  background-color: var(--surface-color);
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 2px solid var(--primary-red);
+}
+
+.timer-display {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.btn {
+  background-color: var(--primary-red);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.btn:active {
+  background-color: var(--primary-red-hover);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 1px solid var(--primary-red);
+  color: var(--primary-red);
+}
+
+/* Weekly Schedule UI */
+.schedule-section {
+  margin-top: 40px;
+}
+
+.schedule-title {
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.schedule-container {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto; /* Permite deslizar horizontalmente */
+  padding-bottom: 15px;
+
+  /* Esconder a barra de scroll para um look mais clean */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.schedule-container::-webkit-scrollbar {
+  display: none;
+}
+
+.schedule-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px; /* Garante que os blocos não ficam esmagados */
+}
+
+.day-box {
+  background-color: var(--primary-red);
+  color: white;
+  padding: 12px 10px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-align: center;
+  width: 100%;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.day-label {
+  font-size: 0.75rem;
+  color: var(--text-main);
+  text-align: center;
+  min-height: 20px; /* Mantém o alinhamento mesmo quando não há treino */
+}

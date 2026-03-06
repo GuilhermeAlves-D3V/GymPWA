@@ -263,3 +263,92 @@ body {
   max-height: 300px;
   border-radius: 8px;
 }
+
+/* =========================================
+   TEMA CLARO (LIGHT THEME)
+========================================= */
+body.light-theme {
+  --bg-color: #f4f4f4;
+  --surface-color: #ffffff;
+  --text-main: #111111;
+  --text-muted: #666666;
+}
+
+body.light-theme .workout-card,
+body.light-theme .exercise-item,
+body.light-theme .timer-container,
+body.light-theme .modal-content {
+  border-color: #e0e0e0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+
+body.light-theme .workout-card:active,
+body.light-theme .exercise-item:active {
+  background-color: #f0f0f0;
+  border-color: var(--primary-red);
+}
+
+/* =========================================
+   DEFINIÇÕES & COMPONENTES
+========================================= */
+.home-settings-btn {
+  position: fixed;
+  top: 22px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  z-index: 1000;
+  transition: transform 0.2s ease;
+}
+
+.home-settings-btn:active {
+  transform: scale(0.9) rotate(45deg); /* Pequena animação ao clicar */
+}
+
+.settings-group {
+  background-color: var(--surface-color);
+  padding: 18px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border: 1px solid transparent;
+}
+
+body.light-theme .settings-group {
+  border-color: #e0e0e0;
+}
+
+.settings-group label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.settings-group select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  border: 1px solid var(--text-muted);
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.settings-group select:focus {
+  border-color: var(--primary-red);
+  outline: none;
+}
+
+.footer-credits {
+  text-align: center;
+  margin-top: 50px;
+  margin-bottom: 20px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}

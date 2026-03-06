@@ -3,6 +3,12 @@ import { navigateTo } from '../app.js';
 export default function HomeView() {
   const container = document.createElement('div');
 
+  // ÍCONE DE DEFINIÇÕES
+  const gearBtn = document.createElement('button');
+  gearBtn.innerHTML = '⚙️';
+  gearBtn.className = 'home-settings-btn';
+  gearBtn.addEventListener('click', () => navigateTo('settings'));
+  container.appendChild(gearBtn);
   // --- PARTE 1: GRELHA DE TREINOS ---
   const splits = [
     "Back + Biceps",

@@ -1,138 +1,295 @@
 import { navigateTo } from '../app.js';
-import { setupTimer } from '../components/Timer.js';
+import { findWorkout } from '../services/DataStore.js';
+import {
+  completeWorkout,
+  getLastExerciseWeights,
+  getTotalSets,
+  getWorkoutHistory,
+  getWorkoutProgress,
+  getWorkoutStats,
+  resetWorkout,
+  saveExerciseSet
+} from '../services/ProgressStore.js';
 
-// Base de dados local com links diretos online para os GIFs
-const workoutPlans = {
-  "Back + Biceps": [
-    { name: "Lat pulldown", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Lat-Pulldown.gif" },
-    { name: "Cable seated rows", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Cable-Row.gif" },
-    { name: "Half-kneeling one-arm cable row", sets: "3x12", gif: "https://i.ytimg.com/vi/4K5iIZJqUlk/maxresdefault.jpg" }, //ALTERAR
-    { name: "Face pulls", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Face-Pull.gif" },
-    { name: "Dumbbell curls", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Curl.gif" },
-    { name: "EZ bar curls", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Z-Bar-Preacher-Curl.gif" }
-  ],
-  "Chest + Triceps": [
-    { name: "Incline dumbbell chest press", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Incline-Dumbbell-Press.gif" },
-    { name: "Dumbbell chest press flat", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Press.gif" },
-    { name: "Pec deck fly", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Fly.gif" },
-    { name: "Overhead triceps extension", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/06/Seated-Dumbbell-Triceps-Extension.gif" },
-    { name: "Cable triceps pushdown", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Pushdown.gif" }
-  ],
-  "Core + Shoulders": [
-    { name: "Dumbbell overhead-press", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Shoulder-Press.gif" },
-    { name: "Dumbbell lateral raise", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Lateral-Raise.gif" },
-    { name: "Shoulder shrugs", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/04/Dumbbell-Shrug.gif" },
-    { name: "Pallof press", sets: "2x30s", gif: "https://fitnessprogramer.com/wp-content/uploads/2022/02/Cable-Half-Kneeling-Pallof-Press.gif" },
-    { name: "Leg raises", sets: "2x30s", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/08/Hanging-Leg-Raises.gif" },
-    { name: "Weighted decline bench sit-up", sets: "2x15", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/05/Decline-Sit-up.gif" }
-  ],
-  "Push Day": [
-    { name: "Dips em barra paralela", sets: "3x8-12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Triceps-Dips.gif" },
-    { name: "Barbell bench press", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Bench-Press.gif" },
-    { name: "Dumbbell shoulder press", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Shoulder-Press.gif" },
-    { name: "Incline dumbbell fly", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Incline-dumbbell-Fly.gif" },
-    { name: "Overhead cable triceps", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/04/Cable-Rope-Overhead-Triceps-Extension.gif" },
-    { name: "Lateral raise em cabo", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Cable-Lateral-Raise.gif" }
-  ],
-  "Pull Day": [
-    { name: "Pull-ups", sets: "3x8-12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Pull-up.gif" },
-    { name: "Barbell bent-over row", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Bent-Over-Row.gif" },
-    { name: "Dumbbell row", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Row.gif" },
-    { name: "Reverse pec deck fly", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Reverse-Fly.gif" },
-    { name: "Incline dumbbell curl", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Incline-Dumbbell-Curl.gif" },
-    { name: "Dumbbell hammer curl", sets: "3x12", gif: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Hammer-Curl.gif" }
-  ]
-};
+function formatDate(value) {
+  return new Intl.DateTimeFormat('pt-PT', {
+    day: '2-digit',
+    month: '2-digit',
+    year: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit'
+  }).format(new Date(value));
+}
 
-export default function WorkoutView(workoutData) {
+function formatWeights(weights, totalSets = weights.length) {
+  const padded = [...weights];
+
+  while (padded.length < totalSets) {
+    padded.push(0);
+  }
+
+  return padded.slice(0, totalSets).join('-');
+}
+
+function renderSetDots(totalSets, completedSets) {
+  return Array.from({ length: totalSets }, (_, index) => {
+    const isDone = index < completedSets ? ' is-done' : '';
+    return `<span class="set-dot${isDone}"></span>`;
+  }).join('');
+}
+
+async function updateWorkoutSummary(container, workout) {
+  const stats = await getWorkoutStats(workout);
+  const summary = container.querySelector('#workout-summary');
+  const progressFill = container.querySelector('#workout-progress-fill');
+
+  summary.textContent = `${stats.done}/${stats.total} séries concluídas`;
+  progressFill.style.width = `${stats.percent}%`;
+}
+
+function openWeightPrompt(container, exercise, setNumber) {
+  return new Promise((resolve) => {
+    const modal = container.querySelector('#weight-modal');
+    const title = container.querySelector('#weight-modal-title');
+    const input = container.querySelector('#weight-input');
+    const cancelBtn = container.querySelector('#cancel-weight-btn');
+    const saveBtn = container.querySelector('#save-weight-btn');
+
+    title.textContent = `${exercise.nome} - série ${setNumber}`;
+    input.value = '0';
+    modal.classList.add('active');
+    input.focus();
+    input.select();
+
+    const cleanup = () => {
+      modal.classList.remove('active');
+      cancelBtn.removeEventListener('click', onCancel);
+      saveBtn.removeEventListener('click', onSave);
+      input.removeEventListener('keydown', onKeydown);
+    };
+
+    const onCancel = () => {
+      cleanup();
+      resolve(null);
+    };
+
+    const onSave = () => {
+      const value = Number(String(input.value).replace(',', '.'));
+      cleanup();
+      resolve(Number.isFinite(value) ? value : 0);
+    };
+
+    const onKeydown = (event) => {
+      if (event.key === 'Enter') onSave();
+      if (event.key === 'Escape') onCancel();
+    };
+
+    cancelBtn.addEventListener('click', onCancel);
+    saveBtn.addEventListener('click', onSave);
+    input.addEventListener('keydown', onKeydown);
+  });
+}
+
+async function renderWorkoutHistoryTable(container, workout) {
+  const target = container.querySelector('#workout-history-table');
+  const history = await getWorkoutHistory(workout.id, 3);
+
+  if (!history.length) {
+    target.innerHTML = '<p class="settings-help">Ainda não há histórico concluído para este treino.</p>';
+    return;
+  }
+
+  target.innerHTML = `
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Exercício</th>
+          ${history.map((entry) => `<th>${formatDate(entry.completedAt)}</th>`).join('')}
+        </tr>
+      </thead>
+      <tbody>
+        ${workout.exercicios.map((exercise) => {
+          const totalSets = getTotalSets(exercise.series);
+          return `
+            <tr>
+              <td>${exercise.nome}</td>
+              ${history.map((entry) => {
+                const weights = entry.exercises?.[exercise.id]?.pesos || [];
+                return `<td>${formatWeights(weights, totalSets)}</td>`;
+              }).join('')}
+            </tr>
+          `;
+        }).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+async function renderExerciseItem(container, workout, exercise, modalElements) {
+  const progress = await getWorkoutProgress(workout.id);
+  const totalSets = getTotalSets(exercise.series);
+  const currentWeights = progress.setsByExercise[exercise.id]?.map((set) => set.weight) || [];
+  const completedSets = Math.min(currentWeights.length, totalSets);
+  const previousWeights = await getLastExerciseWeights(exercise.id, totalSets);
+
+  const item = document.createElement('li');
+  item.className = `exercise-item${completedSets >= totalSets ? ' is-complete' : ''}`;
+  item.dataset.exerciseId = exercise.id;
+
+  item.innerHTML = `
+    <div class="exercise-main">
+      <span class="exercise-name">${exercise.nome}</span>
+      <span class="exercise-sets">${exercise.series}</span>
+      <span class="previous-weights">Anterior: ${formatWeights(previousWeights, totalSets)} kg</span>
+      <span class="current-weights">Hoje: ${formatWeights(currentWeights, totalSets)} kg</span>
+      <div class="set-progress" aria-label="${completedSets} de ${totalSets} séries concluídas">
+        ${renderSetDots(totalSets, completedSets)}
+      </div>
+    </div>
+    <div class="exercise-actions">
+      <button class="icon-btn show-gif-btn" type="button" aria-label="Ver demonstração">Ver</button>
+      <button class="set-btn" type="button" ${completedSets >= totalSets ? 'disabled' : ''}>+ Série</button>
+    </div>
+  `;
+
+  const setBtn = item.querySelector('.set-btn');
+  const gifBtn = item.querySelector('.show-gif-btn');
+
+  setBtn.addEventListener('click', async () => {
+    const latestProgress = await getWorkoutProgress(workout.id);
+    const nextSetNumber = (latestProgress.setsByExercise[exercise.id]?.length || 0) + 1;
+    const weight = await openWeightPrompt(container, exercise, nextSetNumber);
+
+    if (weight === null) return;
+
+    await saveExerciseSet(workout.id, exercise.id, weight);
+    item.replaceWith(await renderExerciseItem(container, workout, exercise, modalElements));
+    await updateWorkoutSummary(container, workout);
+  });
+
+  gifBtn.addEventListener('click', () => {
+    modalElements.title.textContent = exercise.nome;
+
+    if (exercise.gif) {
+      modalElements.imageBox.innerHTML = `
+        <img src="${exercise.gif}" alt="Demonstração de ${exercise.nome}">
+      `;
+    } else {
+      modalElements.imageBox.innerHTML = '<p class="settings-help">GIF ainda não definido para este exercício.</p>';
+    }
+
+    modalElements.modal.classList.add('active');
+  });
+
+  return item;
+}
+
+export default async function WorkoutView(workoutData, data) {
   const container = document.createElement('div');
-  const exercises = workoutPlans[workoutData.name] || [];
+  const workout = findWorkout(data, workoutData?.id);
 
-  // Gerar o HTML da lista de exercícios
-  const exerciseListHTML = exercises.map(ex => `
-        <li class="exercise-item" data-name="${ex.name}">
-            <span class="exercise-name">${ex.name}</span>
-            <span class="exercise-sets">${ex.sets}</span>
-        </li>
-    `).join('');
+  if (!workout) {
+    container.innerHTML = `
+      <div class="active-workout-header">
+        <button class="btn-back" id="back-btn">← Voltar</button>
+        <h2>Treino não encontrado</h2>
+        <div></div>
+      </div>
+      <p class="text-muted">Confirma o id do treino em data/treinos.json.</p>
+    `;
+    container.querySelector('#back-btn').addEventListener('click', () => navigateTo('home'));
+    return container;
+  }
+
+  const stats = await getWorkoutStats(workout);
 
   container.innerHTML = `
-        <div class="active-workout-header">
-            <button class="btn-back" id="back-btn">← Cancel</button>
-            <h2>${workoutData.name}</h2>
-            <div></div> </div>
+    <div class="active-workout-header">
+      <button class="btn-back" id="back-btn">← Voltar</button>
+      <h2>${workout.nome}</h2>
+      <div></div>
+    </div>
 
-        <div class="timer-container">
-            <div class="text-muted">Rest Timer</div>
-            <div class="timer-display" id="time-display">01:00</div>
-            <div style="display: flex; gap: 10px;">
-                <button class="btn" id="start-timer-btn" style="flex: 2; margin-bottom: 0;">Start (60s)</button>
-                <button class="btn btn-secondary" id="reset-timer-btn" style="flex: 1; margin-bottom: 0;">Reset</button>
-            </div>
+    <div class="workout-summary-card">
+      <div>
+        <span class="text-muted">Progresso</span>
+        <strong id="workout-summary">${stats.done}/${stats.total} séries concluídas</strong>
+      </div>
+      <div class="progress-bar large">
+        <span id="workout-progress-fill" style="width: ${stats.percent}%"></span>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="section-title small">Exercícios</h3>
+      <ul class="exercise-list" id="exercise-list"></ul>
+    </div>
+
+    <div class="workout-footer-actions">
+      <button class="btn" id="finish-btn" type="button">Concluir treino</button>
+      <button class="btn btn-secondary" id="reset-workout-btn" type="button">Limpar progresso de hoje</button>
+    </div>
+
+    <section class="history-section">
+      <h3 class="section-title small">Últimos 3 treinos deste plano</h3>
+      <div id="workout-history-table"></div>
+    </section>
+
+    <div class="modal-overlay" id="exercise-modal">
+      <div class="modal-content">
+        <button class="close-modal" id="close-modal-btn" type="button" aria-label="Fechar">&times;</button>
+        <h3 id="modal-title">Exercício</h3>
+        <div class="modal-image-container" id="modal-image-box"></div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="weight-modal">
+      <div class="modal-content weight-modal-content">
+        <h3 id="weight-modal-title">Peso da série</h3>
+        <label class="weight-label" for="weight-input">Quilos usados</label>
+        <input id="weight-input" class="weight-input" type="number" min="0" step="0.5" inputmode="decimal">
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="cancel-weight-btn" type="button">Cancelar</button>
+          <button class="btn" id="save-weight-btn" type="button">Guardar série</button>
         </div>
+      </div>
+    </div>
 
-        <div>
-            <h3 style="margin-bottom: 15px;">Exercises</h3>
-            <ul class="exercise-list">
-                ${exerciseListHTML}
-            </ul>
-        </div>
+  `;
 
-        <button class="btn btn-secondary" style="margin-top: 20px; margin-bottom: 40px;" id="finish-btn">Complete Workout</button>
-
-        <div class="modal-overlay" id="exercise-modal">
-            <div class="modal-content">
-                <button class="close-modal" id="close-modal-btn">&times;</button>
-                <h3 id="modal-title" style="margin-bottom: 15px;">Exercise Name</h3>
-                <div class="modal-image-container" id="modal-image-box">
-                    </div>
-            </div>
-        </div>
-    `;
-
-  // Lógica dos Botões Base
   container.querySelector('#back-btn').addEventListener('click', () => navigateTo('home'));
-  container.querySelector('#finish-btn').addEventListener('click', () => {
-    alert("Workout Complete! Great job.");
+
+  const modalElements = {
+    modal: container.querySelector('#exercise-modal'),
+    title: container.querySelector('#modal-title'),
+    imageBox: container.querySelector('#modal-image-box')
+  };
+
+  container.querySelector('#close-modal-btn').addEventListener('click', () => {
+    modalElements.modal.classList.remove('active');
+  });
+
+  modalElements.modal.addEventListener('click', (event) => {
+    if (event.target === modalElements.modal) {
+      modalElements.modal.classList.remove('active');
+    }
+  });
+
+  const exerciseList = container.querySelector('#exercise-list');
+  for (const exercise of workout.exercicios) {
+    exerciseList.appendChild(await renderExerciseItem(container, workout, exercise, modalElements));
+  }
+
+  await renderWorkoutHistoryTable(container, workout);
+
+  container.querySelector('#finish-btn').addEventListener('click', async () => {
+    await completeWorkout(workout);
     navigateTo('home');
   });
 
-  // Iniciar o Temporizador
-  setupTimer(container);
-
-  // Lógica do Modal e das Imagens (Sem API, 100% Direto)
-  const modal = container.querySelector('#exercise-modal');
-  const closeModalBtn = container.querySelector('#close-modal-btn');
-  const modalTitle = container.querySelector('#modal-title');
-  const modalImageBox = container.querySelector('#modal-image-box');
-
-  // Fechar modal
-  closeModalBtn.addEventListener('click', () => {
-    modal.classList.remove('active');
-  });
-
-  // Abrir modal e mostrar GIF instantaneamente
-  const exerciseItems = container.querySelectorAll('.exercise-item');
-  exerciseItems.forEach(item => {
-    item.addEventListener('click', () => {
-      const exName = item.getAttribute('data-name');
-
-      // Procurar o exercício na lista para ir buscar o link do GIF
-      const currentExercise = exercises.find(ex => ex.name === exName);
-
-      // Atualizar título
-      modalTitle.textContent = exName;
-
-      // Injetar o HTML da imagem imediatamente usando o link
-      if (currentExercise && currentExercise.gif) {
-        modalImageBox.innerHTML = `<img src="${currentExercise.gif}" alt="${exName} demonstration" style="max-width: 100%; border-radius: 8px;">`;
-      } else {
-        modalImageBox.innerHTML = `<p class="text-muted">Imagem não disponível.</p>`;
-      }
-
-      // Mostrar a janela
-      modal.classList.add('active');
-    });
+  container.querySelector('#reset-workout-btn').addEventListener('click', async () => {
+    await resetWorkout(workout.id);
+    navigateTo('workout', { id: workout.id });
   });
 
   return container;

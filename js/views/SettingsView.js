@@ -1,118 +1,115 @@
 import { navigateTo } from '../app.js';
+import { getHistory, getSetting, resetAllProgress, setSetting } from '../services/ProgressStore.js';
 
-export default function SettingsView() {
+export default async function SettingsView() {
   const container = document.createElement('div');
 
-  const currentTheme = localStorage.getItem('theme') || 'dark';
-  const currentRestTime = localStorage.getItem('restTime') || '60';
+  const currentTheme = await getSetting('theme', 'dark');
+  const sound = await getSetting('sound', 'yes');
+  const vibrate = await getSetting('vibrate', 'yes');
+  const history = await getHistory();
 
-  let timerOptionsHTML = '';
-  for (let i = 15; i <= 300; i += 15) {
-    const isSelected = (i.toString() === currentRestTime) ? 'selected' : '';
-    timerOptionsHTML += `<option value="${i}" ${isSelected}>${i} segundos</option>`;
-  }
-
-  let notifStatus = 'Pedir Permissão';
-  if ("Notification" in window) {
-    if (Notification.permission === "granted") notifStatus = 'Ativadas';
-    else if (Notification.permission === "denied") notifStatus = 'Bloqueadas';
+  let notifStatus = 'Pedir permissão';
+  if ('Notification' in window) {
+    if (Notification.permission === 'granted') notifStatus = 'Ativadas';
+    else if (Notification.permission === 'denied') notifStatus = 'Bloqueadas';
   } else {
     notifStatus = 'Não suportadas';
   }
 
   container.innerHTML = `
-        <div class="active-workout-header">
-            <button class="btn-back" id="back-btn">← Voltar</button>
-            <h2>Definições</h2>
-            <div></div>
-        </div>
+    <div class="active-workout-header">
+      <button class="btn-back" id="back-btn">← Voltar</button>
+      <h2>Definições</h2>
+      <div></div>
+    </div>
 
-        <div class="settings-group">
-            <label>Tema da Aplicação</label>
-            <select id="theme-select">
-                <option value="dark" ${currentTheme === 'dark' ? 'selected' : ''}>Escuro (Padrão)</option>
-                <option value="light" ${currentTheme === 'light' ? 'selected' : ''}>Claro</option>
-            </select>
-        </div>
+    <div class="settings-group">
+      <label for="theme-select">Tema da aplicação</label>
+      <select id="theme-select">
+        <option value="dark" ${currentTheme === 'dark' ? 'selected' : ''}>Escuro</option>
+        <option value="light" ${currentTheme === 'light' ? 'selected' : ''}>Claro</option>
+      </select>
+    </div>
 
-        <div class="settings-group">
-            <label>Tempo de Descanso Padrão</label>
-            <select id="timer-select">
-                ${timerOptionsHTML}
-            </select>
-        </div>
+    <div class="settings-group">
+      <label for="sound-select">Som de aviso</label>
+      <select id="sound-select">
+        <option value="yes" ${sound !== 'no' ? 'selected' : ''}>Ativado</option>
+        <option value="no" ${sound === 'no' ? 'selected' : ''}>Desativado</option>
+      </select>
+    </div>
 
-        <div class="settings-group">
-            <label>Som de Aviso (Beep)</label>
-            <select id="sound-select">
-                <option value="yes" ${localStorage.getItem('sound') !== 'no' ? 'selected' : ''}>Ativado</option>
-                <option value="no" ${localStorage.getItem('sound') === 'no' ? 'selected' : ''}>Desativado</option>
-            </select>
-        </div>
+    <div class="settings-group">
+      <label for="vibrate-select">Vibração</label>
+      <select id="vibrate-select">
+        <option value="yes" ${vibrate !== 'no' ? 'selected' : ''}>Ativada</option>
+        <option value="no" ${vibrate === 'no' ? 'selected' : ''}>Desativada</option>
+      </select>
+    </div>
 
-        <div class="settings-group">
-            <label>Vibração</label>
-            <select id="vibrate-select">
-                <option value="yes" ${localStorage.getItem('vibrate') !== 'no' ? 'selected' : ''}>Ativada</option>
-                <option value="no" ${localStorage.getItem('vibrate') === 'no' ? 'selected' : ''}>Desativada</option>
-            </select>
-        </div>
+    <div class="settings-group">
+      <label>Notificações no ecrã</label>
+      <p class="settings-help">Estado: <strong id="notif-status-text">${notifStatus}</strong></p>
+      <button class="btn btn-secondary" id="enable-notif-btn" type="button">Ativar notificações</button>
+    </div>
 
-        <div class="settings-group">
-            <label>Notificações no Ecrã</label>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">
-                Estado: <strong id="notif-status-text">${notifStatus}</strong>
-            </p>
-            <button class="btn btn-secondary" id="enable-notif-btn" style="width: 100%;">
-                Ativar Notificações
-            </button>
-        </div>
+    <div class="settings-group">
+      <label>Progresso guardado</label>
+      <p class="settings-help">${history.length} treinos concluídos no histórico.</p>
+      <button class="btn btn-secondary danger" id="clear-progress-btn" type="button">Limpar todo o progresso</button>
+    </div>
 
-        <div class="footer-credits">
-            criado por power_will
-        </div>
-    `;
+    <div class="settings-group">
+      <label>Planos de treino</label>
+      <p class="settings-help">Edita o ficheiro data/treinos.json para alterar treinos, exercícios e GIFs.</p>
+    </div>
 
-  // Eventos
+    <div class="footer-credits">Criado por power_will</div>
+  `;
+
   container.querySelector('#back-btn').addEventListener('click', () => navigateTo('home'));
 
-  container.querySelector('#theme-select').addEventListener('change', (e) => {
-    const newTheme = e.target.value;
-    localStorage.setItem('theme', newTheme);
-    if (newTheme === 'light') document.body.classList.add('light-theme');
-    else document.body.classList.remove('light-theme');
+  container.querySelector('#theme-select').addEventListener('change', async (event) => {
+    const newTheme = event.target.value;
+    await setSetting('theme', newTheme);
+    document.body.classList.toggle('light-theme', newTheme === 'light');
   });
 
-  container.querySelector('#timer-select').addEventListener('change', (e) => {
-    localStorage.setItem('restTime', e.target.value);
+  container.querySelector('#sound-select').addEventListener('change', (event) => {
+    setSetting('sound', event.target.value);
   });
 
-  container.querySelector('#sound-select').addEventListener('change', (e) => {
-    localStorage.setItem('sound', e.target.value);
-  });
-
-  container.querySelector('#vibrate-select').addEventListener('change', (e) => {
-    localStorage.setItem('vibrate', e.target.value);
+  container.querySelector('#vibrate-select').addEventListener('change', (event) => {
+    setSetting('vibrate', event.target.value);
   });
 
   const notifBtn = container.querySelector('#enable-notif-btn');
   const notifStatusText = container.querySelector('#notif-status-text');
 
   notifBtn.addEventListener('click', () => {
-    if (!("Notification" in window)) {
-      alert("O teu browser não suporta notificações web.");
+    if (!('Notification' in window)) {
+      alert('O teu browser não suporta notificações web.');
       return;
     }
 
-    Notification.requestPermission().then(permission => {
-      if (permission === "granted") {
+    Notification.requestPermission().then((permission) => {
+      if (permission === 'granted') {
         notifStatusText.textContent = 'Ativadas';
-        new Notification("Iron App", { body: "Notificações ativadas! 💪", icon: "img/icon-192.png" });
-      } else if (permission === "denied") {
+        new Notification('Gym App', {
+          body: 'Notificações ativadas.',
+          icon: 'img/2.png'
+        });
+      } else if (permission === 'denied') {
         notifStatusText.textContent = 'Bloqueadas';
-        alert("Bloqueaste as notificações.");
+        alert('Bloqueaste as notificações.');
       }
     });
+  });
+
+  container.querySelector('#clear-progress-btn').addEventListener('click', async () => {
+    await resetAllProgress();
+    navigateTo('settings');
   });
 
   return container;

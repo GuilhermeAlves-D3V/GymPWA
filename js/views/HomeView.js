@@ -1,98 +1,86 @@
 import { navigateTo } from '../app.js';
+import { getHistory, getWorkoutStats } from '../services/ProgressStore.js';
 
-export default function HomeView() {
+function createProgressBar(stats) {
+  const progress = document.createElement('div');
+  progress.className = 'progress-bar';
+  progress.innerHTML = `<span style="width: ${stats.percent}%"></span>`;
+  return progress;
+}
+
+function formatDate(value) {
+  if (!value) return '';
+  return new Intl.DateTimeFormat('pt-PT', {
+    day: '2-digit',
+    month: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit'
+  }).format(new Date(value));
+}
+
+export default async function HomeView(data) {
   const container = document.createElement('div');
+  const history = await getHistory(3);
 
-  // ÍCONE DE DEFINIÇÕES
   const gearBtn = document.createElement('button');
-  gearBtn.innerHTML = '⚙️';
+  gearBtn.textContent = '⚙';
   gearBtn.className = 'home-settings-btn';
+  gearBtn.setAttribute('aria-label', 'Abrir definições');
   gearBtn.addEventListener('click', () => navigateTo('settings'));
   container.appendChild(gearBtn);
-  // --- PARTE 1: GRELHA DE TREINOS ---
-  const splits = [
-    "Back + Biceps",
-    "Chest + Triceps",
-    "Core + Shoulders",
-    "Push Day",
-    "Pull Day"
-  ];
 
   const title = document.createElement('h2');
-  title.textContent = "Select Workout";
-  title.style.marginBottom = "20px";
+  title.textContent = 'Escolher treino';
+  title.className = 'section-title';
   container.appendChild(title);
 
   const grid = document.createElement('div');
   grid.className = 'workout-grid';
 
-  splits.forEach(split => {
-    const card = document.createElement('div');
+  for (const treino of data.treinos) {
+    const stats = await getWorkoutStats(treino);
+    const card = document.createElement('button');
     card.className = 'workout-card';
-    card.textContent = split;
+    card.type = 'button';
+
+    const name = document.createElement('span');
+    name.className = 'workout-card-name';
+    name.textContent = treino.nome;
+
+    const meta = document.createElement('span');
+    meta.className = 'workout-card-meta';
+    meta.textContent = `${stats.done}/${stats.total} séries feitas`;
+
+    card.appendChild(name);
+    card.appendChild(meta);
+    card.appendChild(createProgressBar(stats));
     card.addEventListener('click', () => {
-      navigateTo('workout', { name: split });
+      navigateTo('workout', { id: treino.id });
     });
     grid.appendChild(card);
-  });
+  }
 
   container.appendChild(grid);
 
-  // --- PARTE 2: PLANEAMENTO SEMANAL ---
-  const scheduleData = [
-    { day: "Segunda", workout: "" },
-    { day: "Terça", workout: "Push" },
-    { day: "Quarta", workout: "Pull" },
-    { day: "Quinta", workout: "" },
-    { day: "Sexta", workout: "Back + Biceps" },
-    { day: "Sábado", workout: "Chest + Triceps" },
-    { day: "Domingo", workout: "Core + Shoulders" }
-  ];
+  const recentSection = document.createElement('section');
+  recentSection.className = 'home-summary-section';
+  recentSection.innerHTML = `
+    <h3 class="schedule-title">Histórico recente</h3>
+    <div class="recent-list">
+      ${
+        history.length
+          ? history.map((entry) => `
+              <div class="recent-item">
+                <strong>${entry.nome}</strong>
+                <span>${formatDate(entry.completedAt)}</span>
+              </div>
+            `).join('')
+          : '<p class="settings-help">Ainda não há treinos concluídos.</p>'
+      }
+    </div>
+  `;
 
-  const scheduleSection = document.createElement('div');
-  scheduleSection.className = 'schedule-section';
-
-  const scheduleTitle = document.createElement('h3');
-  scheduleTitle.className = 'schedule-title';
-  scheduleTitle.textContent = "Weekly Plan";
-  scheduleSection.appendChild(scheduleTitle);
-
-  const scheduleContainer = document.createElement('div');
-  scheduleContainer.className = 'schedule-container';
-
-  scheduleData.forEach(item => {
-    const dayWrapper = document.createElement('div');
-    dayWrapper.className = 'schedule-day';
-
-    const dayBox = document.createElement('div');
-    dayBox.className = 'day-box';
-    dayBox.textContent = item.day;
-
-    const dayLabel = document.createElement('div');
-    dayLabel.className = 'day-label';
-    // Se estiver vazio, escreve "Rest", senão mete o treino
-    dayLabel.textContent = item.workout === "" ? "Rest" : item.workout;
-    if(item.workout === "") dayLabel.style.color = "var(--text-muted)"; // Fica cinzento se for dia de descanso
-
-    // Bónus: se clicares no dia, ele abre esse treino (se não for dia de descanso)
-    if(item.workout !== "") {
-      dayWrapper.style.cursor = "pointer";
-      dayWrapper.addEventListener('click', () => {
-        // Mapeia o nome curto para o nome completo da grelha se necessário, ou passa direto
-        let workoutName = item.workout;
-        if(workoutName === "Push") workoutName = "Push Day";
-        if(workoutName === "Pull") workoutName = "Pull Day";
-        navigateTo('workout', { name: workoutName });
-      });
-    }
-
-    dayWrapper.appendChild(dayBox);
-    dayWrapper.appendChild(dayLabel);
-    scheduleContainer.appendChild(dayWrapper);
-  });
-
-  scheduleSection.appendChild(scheduleContainer);
-  container.appendChild(scheduleSection);
+  container.appendChild(recentSection);
 
   return container;
 }

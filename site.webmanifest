@@ -1,5 +1,5 @@
 {
-  "name": "Gym App",
+  "name": "Gym App - Treinos",
   "short_name": "GymApp",
   "start_url": "./index.html",
   "display": "standalone",

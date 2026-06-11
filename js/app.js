@@ -1,29 +1,50 @@
 import HomeView from './views/HomeView.js';
 import WorkoutView from './views/WorkoutView.js';
-import SettingsView from './views/SettingsView.js'; // Importar definições
+import SettingsView from './views/SettingsView.js';
+import { loadTrainingData } from './services/DataStore.js';
+import { getSetting } from './services/ProgressStore.js';
 
 const appContainer = document.getElementById('app-container');
 
-// APLICAR O TEMA LOGO AO ABRIR A APP
-const savedTheme = localStorage.getItem('theme') || 'dark';
-if (savedTheme === 'light') {
-  document.body.classList.add('light-theme');
+function showLoading(message = 'A carregar...') {
+  appContainer.innerHTML = `<div class="loading-state">${message}</div>`;
 }
 
-// Router Simples
-export function navigateTo(view, data = null) {
-  appContainer.innerHTML = '';
+function showError(error) {
+  appContainer.innerHTML = `
+    <div class="error-state">
+      <h2>Algo correu mal</h2>
+      <p>${error.message}</p>
+      <button class="btn" id="retry-btn">Tentar novamente</button>
+    </div>
+  `;
 
-  if (view === 'home') {
-    appContainer.appendChild(HomeView());
-  } else if (view === 'workout') {
-    appContainer.appendChild(WorkoutView(data));
-  } else if (view === 'settings') {
-    appContainer.appendChild(SettingsView()); // Nova rota
+  appContainer.querySelector('#retry-btn').addEventListener('click', () => navigateTo('home'));
+}
+
+export async function navigateTo(view, data = null) {
+  showLoading();
+
+  try {
+    const trainingData = await loadTrainingData();
+    appContainer.innerHTML = '';
+
+    if (view === 'home') {
+      appContainer.appendChild(await HomeView(trainingData));
+    } else if (view === 'workout') {
+      appContainer.appendChild(await WorkoutView(data, trainingData));
+    } else if (view === 'settings') {
+      appContainer.appendChild(await SettingsView());
+    }
+  } catch (error) {
+    showError(error);
   }
 }
 
-// Iniciar a app
 document.addEventListener('DOMContentLoaded', () => {
-  navigateTo('home');
+  getSetting('theme', 'dark')
+    .then((theme) => {
+      document.body.classList.toggle('light-theme', theme === 'light');
+    })
+    .finally(() => navigateTo('home'));
 });

@@ -134,6 +134,21 @@ export async function saveExerciseSet(workoutId, exerciseId, weight) {
   });
 }
 
+export async function removeLastExerciseSet(workoutId, exerciseId) {
+  const progress = await getWorkoutProgress(workoutId);
+  const currentSets = progress.setsByExercise[exerciseId] || [];
+
+  if (!currentSets.length) return;
+
+  currentSets.pop();
+  progress.setsByExercise[exerciseId] = currentSets;
+  progress.updatedAt = new Date().toISOString();
+
+  await runStore('activeWorkouts', 'readwrite', (store) => {
+    store.put(progress);
+  });
+}
+
 export async function resetWorkout(workoutId) {
   await runStore('activeWorkouts', 'readwrite', (store) => {
     store.delete(workoutId);

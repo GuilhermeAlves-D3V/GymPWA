@@ -7,6 +7,7 @@ import {
   getWorkoutHistory,
   getWorkoutProgress,
   getWorkoutStats,
+  removeLastExerciseSet,
   resetWorkout,
   saveExerciseSet
 } from '../services/ProgressStore.js';
@@ -148,11 +149,19 @@ async function renderExerciseItem(container, workout, exercise, modalElements) {
     </div>
     <div class="exercise-actions">
       <button class="icon-btn show-gif-btn" type="button" aria-label="Ver demonstração">Ver</button>
-      <button class="set-btn" type="button" ${completedSets >= totalSets ? 'disabled' : ''}>+ Série</button>
+      <div class="set-action-row">
+        <button class="set-btn" type="button" ${completedSets >= totalSets ? 'disabled' : ''}>+ Série</button>
+        ${
+          completedSets > 0
+            ? '<button class="remove-set-btn" type="button" aria-label="Remover último peso">−</button>'
+            : ''
+        }
+      </div>
     </div>
   `;
 
   const setBtn = item.querySelector('.set-btn');
+  const removeSetBtn = item.querySelector('.remove-set-btn');
   const gifBtn = item.querySelector('.show-gif-btn');
 
   setBtn.addEventListener('click', async () => {
@@ -163,6 +172,12 @@ async function renderExerciseItem(container, workout, exercise, modalElements) {
     if (weight === null) return;
 
     await saveExerciseSet(workout.id, exercise.id, weight);
+    item.replaceWith(await renderExerciseItem(container, workout, exercise, modalElements));
+    await updateWorkoutSummary(container, workout);
+  });
+
+  removeSetBtn?.addEventListener('click', async () => {
+    await removeLastExerciseSet(workout.id, exercise.id);
     item.replaceWith(await renderExerciseItem(container, workout, exercise, modalElements));
     await updateWorkoutSummary(container, workout);
   });

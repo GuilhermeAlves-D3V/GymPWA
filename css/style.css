@@ -264,11 +264,12 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  min-width: 78px;
+  min-width: 104px;
 }
 
 .icon-btn,
-.set-btn {
+.set-btn,
+.remove-set-btn {
   border-radius: 8px;
   cursor: pointer;
   font-weight: 800;
@@ -285,10 +286,27 @@ body {
   background-color: var(--primary-red);
   border: 1px solid var(--primary-red);
   color: #fff;
+  flex: 1;
+  padding: 0 10px;
+}
+
+.set-action-row {
+  display: flex;
+  gap: 6px;
+}
+
+.remove-set-btn {
+  background-color: transparent;
+  border: 1px solid var(--text-muted);
+  color: var(--text-main);
+  font-size: 1.2rem;
+  line-height: 1;
+  width: 36px;
 }
 
 .set-btn:disabled,
-.icon-btn:disabled {
+.icon-btn:disabled,
+.remove-set-btn:disabled {
   cursor: not-allowed;
   opacity: 0.45;
 }

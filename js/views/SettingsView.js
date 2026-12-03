@@ -98,7 +98,7 @@ export default async function SettingsView() {
         notifStatusText.textContent = 'Ativadas';
         new Notification('Gym · MyHome', {
           body: 'Notificações ativadas.',
-          icon: 'img/2.png'
+          icon: 'img/icon-192.png'
         });
       } else if (permission === 'denied') {
         notifStatusText.textContent = 'Bloqueadas';

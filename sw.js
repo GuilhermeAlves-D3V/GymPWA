@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gym-app-v5';
+const CACHE_NAME = 'gym-app-v6';
 const urlsToCache = [
   './',
   './index.html',
@@ -12,8 +12,10 @@ const urlsToCache = [
   './js/views/SettingsView.js',
   './data/treinos.json',
   './site.webmanifest',
-  './img/1.png',
-  './img/2.png',
+  './img/icon.svg',
+  './img/icon-192.png',
+  './img/icon-512.png',
+  './img/icon-maskable-512.png',
   './img/zones/costas-biceps.svg',
   './img/zones/peito-triceps.svg',
   './img/zones/ombros-pernas.svg'

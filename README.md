@@ -1,35 +1,35 @@
-# 🏋️‍♂️ Gym App - Fitness PWA
+# Gym · MyHome (`GA`)
 
-Uma Progressive Web App (PWA) de fitness focada na simplicidade, performance e na eliminação de distrações durante o treino. Construída com Vanilla JavaScript, HTML e CSS, sem dependência de frameworks pesadas.
+Offline-first workout tracker Progressive Web App built with Vanilla ES6+, HTML5, and CSS3 — redesigned under the **GA** futuristic minimalist design system (`#FFFFFF` / `#09090B` / `#1951FC`).
 
-## 🚀 Funcionalidades
+## Features
 
-* **Planos de Treino Integrados:** Divisões prontas a usar (Back + Biceps, Chest + Triceps, Core + Shoulders, Push, Pull).
-* **Demonstrações Visuais (GIFs):** Pop-ups instantâneos com GIFs a demonstrar a execução correta de cada exercício, sem necessidade de ligação a APIs externas para garantir velocidade máxima.
-* **Smart Rest Timer:** * Temporizador de descanso integrado com funções de Start, Pause e Reset.
-  * Alertas de fim de descanso com **Som (Beep eletrónico)**, **Vibração** e **Notificações Push** no ecrã do telemóvel.
-* **Totalmente Personalizável (Settings):**
-  * Escolha de Tema: Dark Mode (Padrão) ou Light Mode.
-  * Tempos de descanso padrão ajustáveis (de 15 em 15 segundos, até 5 minutos).
-  * Ligar/Desligar alertas sonoros e de vibração.
-  * Todas as definições são guardadas localmente (`localStorage`).
-* **Offline First & PWA:** Pode ser instalada diretamente no ecrã principal do telemóvel (iOS e Android) e funciona perfeitamente sem internet no ginásio.
+- **GA Intro Splash:** Self-contained octagonal `GA` emblem animation on initial launch (`MYHOME · GYM`).
+- **Workout Plans (`data/treinos.json`):** Ready-to-use training splits with target sets and per-exercise progress bars.
+- **Set & Load Tracking:** Log weights set-by-set, view previous session loads inline, and inspect the last 3 completed sessions per plan.
+- **Exercise GIF Demos:** Quick modal previews for proper exercise execution.
+- **Theme & Alerts:** Switch between Dark Mode (`#09090B`) and Light Mode (`#FFFFFF`), toggle sound/vibration preferences, and request web notifications.
+- **Offline-First PWA:** Installable on Android and iOS via `site.webmanifest` and Service Worker caching (`sw.js`).
 
-## 🛠️ Tecnologias Utilizadas
+## Stack & Structure
 
-* **HTML5 & CSS3:** Variáveis de CSS para gestão de temas e Flexbox/Grid para design responsivo.
-* **Vanilla JavaScript (ES6+):** Arquitetura modular (`import/export`), manipulação de DOM e Web Audio API para síntese de som.
-* **PWA (Progressive Web App):** Configuração de `manifest.json` e Service Worker (`sw.js`) para caching e instalação mobile.
-* **Web APIs:** Web Notifications API, Web Audio API, Vibration API e LocalStorage.
+- `index.html` — App shell with `GA` emblem header and PWA registration
+- `css/style.css` — `GA` design tokens (`Space Grotesk`, `Inter`, `JetBrains Mono`) and responsive layout
+- `js/app.js` — Client router and initialization
+- `js/components/GAIntroSplash.js` — Reusable `GA` intro animation
+- `js/services/DataStore.js` & `js/services/ProgressStore.js` — Training data loader and local persistence
+- `js/views/` — `HomeView`, `WorkoutView`, and `SettingsView`
 
-## 📱 Como instalar no Telemóvel (Deploy)
+## Running Locally
 
-A app está desenhada para ser alojada em serviços gratuitos como o **Vercel**, **Netlify** ou **GitHub Pages**.
-* **Android:** Abre o link da app no Chrome e clica no aviso "Adicionar ao Ecrã Principal".
-* **iOS (iPhone):** Abre o link no Safari, clica no botão "Partilhar" e escolhe "Adicionar ao Ecrã Principal".
+Serve the repository over HTTP (ES modules and Service Workers require an HTTP server):
 
-## 👨‍💻 Autor
+```bash
+python3 -m http.server 8080
+```
 
-Criado por **[power_will](https://github.com/o-teu-username)**.
+Then open `http://localhost:8080` (or add to Home Screen on mobile).
 
-*Shoutout [FitnessProgramer.com](https://fitnessprogramer.com). que foi de onde roubei os GIFs*
+---
+
+Built by **Guilherme Alves** ([GuilhermeAlves-D3V](https://github.com/GuilhermeAlves-D3V)).

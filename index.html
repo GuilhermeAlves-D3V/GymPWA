@@ -3,14 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Gym App - Treinos</title>
+  <meta name="theme-color" content="#09090B">
+  <title>Gym · MyHome (GA)</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none'%3E%3Crect width='200' height='200' rx='24' fill='%2309090B'/%3E%3Cpolygon points='66,22 134,22 178,66 178,134 134,178 66,178 22,134 22,66' stroke='%231951FC' stroke-width='14'/%3E%3Cpath d='M 87 72 L 87 46 L 75 46 L 46 75 L 46 125 L 75 154 L 87 154 L 87 104 L 66 104' stroke='%23FFFFFF' stroke-width='14'/%3E%3Cpath d='M 113 160 L 113 46 L 125 46 L 154 75 L 154 125 L 134 145' stroke='%23FFFFFF' stroke-width='14'/%3E%3Cline x1='113' y1='104' x2='154' y2='104' stroke='%23FFFFFF' stroke-width='14'/%3E%3C/svg%3E"
+  >
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="css/style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <header class="app-header">
-  <h1 id="header-title">GYM <span class="text-red">APP</span></h1>
+  <div class="app-header-inner">
+    <button class="brand-link" id="header-brand-btn" type="button" aria-label="Voltar ao início">
+      <svg class="brand-logo" viewBox="0 0 200 200" width="28" height="28" fill="none" aria-hidden="true">
+        <polygon class="brand-logo-ring" points="66,18 134,18 182,66 182,134 134,182 66,182 18,134 18,66" stroke-width="14" stroke-linejoin="miter"/>
+        <path class="brand-logo-letters" d="M 87 72 L 87 43 L 75 43 L 43 75 L 43 125 L 75 157 L 87 157 L 87 104 L 66 104" stroke-width="14" stroke-linecap="butt" stroke-linejoin="miter"/>
+        <path class="brand-logo-letters" d="M 113 164 L 113 43 L 125 43 L 157 75 L 157 125 L 134 148" stroke-width="14" stroke-linecap="butt" stroke-linejoin="miter"/>
+        <line class="brand-logo-letters" x1="113" y1="104" x2="157" y2="104" stroke-width="14" stroke-linecap="butt"/>
+      </svg>
+      <div class="brand-titles">
+        <span class="brand-kicker">MYHOME</span>
+        <h1 id="header-title">GYM</h1>
+      </div>
+    </button>
+
+    <button class="header-icon-btn" id="header-settings-btn" type="button" aria-label="Abrir definições">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+      </svg>
+    </button>
+  </div>
 </header>
 
 <main id="app-container">
@@ -18,7 +46,7 @@
 
 <script type="module" src="js/app.js"></script>
 <script>
-  if ('serviceWorker' in navigator) {
+  if ('serviceWorker' in navigator && location.hostname !== 'gym.myhome.local') {
     navigator.serviceWorker.register('sw.js');
   }
 </script>

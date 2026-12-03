@@ -1,9 +1,10 @@
-const CACHE_NAME = 'gym-app-v3';
+const CACHE_NAME = 'gym-app-v5';
 const urlsToCache = [
   './',
   './index.html',
   './css/style.css',
   './js/app.js',
+  './js/components/GAIntroSplash.js',
   './js/services/DataStore.js',
   './js/services/ProgressStore.js',
   './js/views/HomeView.js',
@@ -12,7 +13,10 @@ const urlsToCache = [
   './data/treinos.json',
   './site.webmanifest',
   './img/1.png',
-  './img/2.png'
+  './img/2.png',
+  './img/zones/costas-biceps.svg',
+  './img/zones/peito-triceps.svg',
+  './img/zones/ombros-pernas.svg'
 ];
 
 self.addEventListener('install', (event) => {

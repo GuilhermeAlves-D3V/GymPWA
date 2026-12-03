@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Cabeça e tronco superior (vista frontal) -->
+  <circle cx="60" cy="18" r="8.5" stroke="#71717A" stroke-width="1.8"/>
+  <path d="M55 26.5 L53 33 L32 39 L21 58 L19 96 L27 97 L33 64 L38 56 L42 106 L78 106 L82 56 L87 64 L93 97 L101 96 L99 58 L88 39 L67 33 L65 26.5" stroke="#71717A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Peitoral esquerdo e direito -->
+  <path d="M40 41 L58 43 L58 59 C50 61 42 58 39 51 Z" fill="rgba(55, 129, 252, 0.28)" stroke="#3781FC" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M80 41 L62 43 L62 59 C70 61 78 58 81 51 Z" fill="rgba(55, 129, 252, 0.28)" stroke="#3781FC" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Tríceps (face lateral/posterior dos braços) -->
+  <path d="M24 53 C21 59 21 69 24 75 L29 73 C30 66 30 58 28 53 Z" fill="rgba(55, 129, 252, 0.28)" stroke="#3781FC" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M96 53 C99 59 99 69 96 75 L91 73 C90 66 90 58 92 53 Z" fill="rgba(55, 129, 252, 0.28)" stroke="#3781FC" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Linha abdominal subtil de referência -->
+  <path d="M50 66 L50 96 M70 66 L70 96" stroke="#71717A" stroke-width="1.2" opacity="0.5"/>
+</svg>

@@ -3,6 +3,8 @@
     {
       "id": "costas-biceps",
       "nome": "Costas e Bíceps",
+      "zonas": "Dorsais · Posterior de Ombro · Bíceps",
+      "imagem": "img/zones/costas-biceps.svg",
       "exercicios": [
         {
           "id": "lat-pulldown",
@@ -23,10 +25,10 @@
           "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Incline-Barbell-Row.gif"
         },
         {
-          "id": "face-pulls",
-          "nome": "Face pulls",
+          "id": "reverse-pec-dec",
+          "nome": "Reverse pec dec",
           "series": "4x12",
-          "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Face-Pull.gif"
+          "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Rear-Delt-Machine-Flys.gif"
         },
         {
           "id": "curls",
@@ -45,6 +47,8 @@
     {
       "id": "peito-triceps",
       "nome": "Peito e Tríceps",
+      "zonas": "Peitoral · Tríceps",
+      "imagem": "img/zones/peito-triceps.svg",
       "exercicios": [
         {
           "id": "chest-press-reto",
@@ -65,28 +69,24 @@
           "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Pec-Deck-Fly.gif"
         },
         {
-          "id": "dumbbell-overhead-press",
-          "nome": "Dumbbell overhead-press",
+          "id": "overhead-cable-triceps-extension",
+          "nome": "Overhead cable triceps extension",
           "series": "4x12",
-          "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Shoulder-Press.gif"
+          "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Cable-Rope-Overhead-Triceps-Extension.gif"
         },
         {
           "id": "cable-triceps-pushdown",
           "nome": "Cable triceps pushdown",
           "series": "4x12",
           "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Pushdown.gif"
-        },
-        {
-          "id": "cable-pronation",
-          "nome": "Cable pronation",
-          "series": "4x12",
-          "gif": ""
         }
       ]
     },
     {
       "id": "ombros-pernas",
       "nome": "Ombros e Pernas",
+      "zonas": "Deltoides · Quadríceps · Glúteos",
+      "imagem": "img/zones/ombros-pernas.svg",
       "exercicios": [
         {
           "id": "shoulder-press",
@@ -101,22 +101,22 @@
           "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Lateral-Raise.gif"
         },
         {
-          "id": "frontal-raise",
-          "nome": "Frontal raise",
+          "id": "bulgarian-split-squat",
+          "nome": "Bulgarian split squat",
           "series": "4x12",
-          "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Front-Raise.gif"
+          "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Dumbbell-Bulgarian-Split-Squat.gif"
         },
         {
-          "id": "leg-press",
-          "nome": "Leg press",
+          "id": "barbell-back-squat",
+          "nome": "Barbell back squat",
           "series": "4x12",
-          "gif": "https://fitnessprogramer.com/wp-content/uploads/2015/11/Leg-Press.gif"
+          "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/BARBELL-SQUAT.gif"
         },
         {
-          "id": "hip-adduction",
-          "nome": "Hip adduction",
+          "id": "leg-extension",
+          "nome": "Leg extension",
           "series": "4x12",
-          "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/HIP-ADDUCTION-MACHINE.gif"
+          "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/LEG-EXTENSION.gif"
         },
         {
           "id": "hip-abduction",
@@ -125,46 +125,10 @@
           "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/HiP-ABDUCTION-MACHINE.gif"
         },
         {
-          "id": "calf-raises",
-          "nome": "Calf raises",
+          "id": "hip-adduction",
+          "nome": "Hip adduction",
           "series": "4x12",
-          "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Standing-Calf-Raise.gif"
-        }
-      ]
-    },
-    {
-      "id": "full-body",
-      "nome": "Full body",
-      "exercicios": [
-        {
-          "id": "shoulder-shrugs",
-          "nome": "Shoulder shrugs",
-          "series": "4x12",
-          "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Dumbbell-Shrug.gif"
-        },
-        {
-          "id": "reverse-peck-deck-fly",
-          "nome": "Reverse peck deck fly",
-          "series": "4x12",
-          "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Reverse-Fly.gif"
-        },
-        {
-          "id": "por-definir-1",
-          "nome": "Por definir",
-          "series": "4x12",
-          "gif": ""
-        },
-        {
-          "id": "por-definir-2",
-          "nome": "Por definir",
-          "series": "4x12",
-          "gif": ""
-        },
-        {
-          "id": "por-definir-3",
-          "nome": "Por definir",
-          "series": "4x12",
-          "gif": ""
+          "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/HIP-ADDUCTION-MACHINE.gif"
         }
       ]
     }

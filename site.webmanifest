@@ -1,10 +1,10 @@
 {
-  "name": "Gym App - Treinos",
-  "short_name": "GymApp",
+  "name": "Gym · MyHome",
+  "short_name": "Gym",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0d0d0d",
-  "theme_color": "#e53935",
+  "background_color": "#09090B",
+  "theme_color": "#1951FC",
   "icons": [
     {
       "src": "img/2.png",

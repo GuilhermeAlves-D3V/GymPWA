@@ -22,13 +22,6 @@ export default async function HomeView(data) {
   const container = document.createElement('div');
   const history = await getHistory(3);
 
-  const gearBtn = document.createElement('button');
-  gearBtn.textContent = '⚙';
-  gearBtn.className = 'home-settings-btn';
-  gearBtn.setAttribute('aria-label', 'Abrir definições');
-  gearBtn.addEventListener('click', () => navigateTo('settings'));
-  container.appendChild(gearBtn);
-
   const title = document.createElement('h2');
   title.textContent = 'Escolher treino';
   title.className = 'section-title';
@@ -43,17 +36,39 @@ export default async function HomeView(data) {
     card.className = 'workout-card';
     card.type = 'button';
 
+    if (treino.imagem) {
+      const zoneBox = document.createElement('div');
+      zoneBox.className = 'workout-card-zone';
+      const img = document.createElement('img');
+      img.src = treino.imagem;
+      img.alt = `Zonas musculares: ${treino.nome}`;
+      zoneBox.appendChild(img);
+      card.appendChild(zoneBox);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'workout-card-body';
+
     const name = document.createElement('span');
     name.className = 'workout-card-name';
     name.textContent = treino.nome;
+    body.appendChild(name);
+
+    if (treino.zonas) {
+      const zones = document.createElement('span');
+      zones.className = 'workout-card-zones';
+      zones.textContent = treino.zonas;
+      body.appendChild(zones);
+    }
 
     const meta = document.createElement('span');
     meta.className = 'workout-card-meta';
-    meta.textContent = `${stats.done}/${stats.total} séries feitas`;
+    meta.textContent = `${treino.exercicios.length} exercícios · ${stats.done}/${stats.total} séries`;
+    body.appendChild(meta);
 
-    card.appendChild(name);
-    card.appendChild(meta);
-    card.appendChild(createProgressBar(stats));
+    body.appendChild(createProgressBar(stats));
+    card.appendChild(body);
+
     card.addEventListener('click', () => {
       navigateTo('workout', { id: treino.id });
     });

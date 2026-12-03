@@ -3,6 +3,7 @@ import WorkoutView from './views/WorkoutView.js';
 import SettingsView from './views/SettingsView.js';
 import { loadTrainingData } from './services/DataStore.js';
 import { getSetting } from './services/ProgressStore.js';
+import { mountGAIntroSplash } from './components/GAIntroSplash.js';
 
 const appContainer = document.getElementById('app-container');
 
@@ -23,6 +24,9 @@ function showError(error) {
 }
 
 export async function navigateTo(view, data = null) {
+  const settingsBtn = document.getElementById('header-settings-btn');
+  settingsBtn?.classList.toggle('is-active', view === 'settings');
+
   showLoading();
 
   try {
@@ -42,6 +46,16 @@ export async function navigateTo(view, data = null) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  mountGAIntroSplash({ brandLabel: 'MYHOME', appName: 'GYM' });
+
+  document.getElementById('header-brand-btn')?.addEventListener('click', () => {
+    navigateTo('home');
+  });
+
+  document.getElementById('header-settings-btn')?.addEventListener('click', () => {
+    navigateTo('settings');
+  });
+
   getSetting('theme', 'dark')
     .then((theme) => {
       document.body.classList.toggle('light-theme', theme === 'light');

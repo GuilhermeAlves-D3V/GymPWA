@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Cabeça e pescoço (vista traseira) -->
+  <circle cx="60" cy="18" r="8.5" stroke="#71717A" stroke-width="1.8"/>
+  <path d="M55 26.5 L53 33 L32 39 L22 58 L20 96 L28 97 L33 64 L38 56 L42 106 L78 106 L82 56 L87 64 L92 97 L100 96 L98 58 L88 39 L67 33 L65 26.5" stroke="#71717A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Trapézio & Dorsais em V -->
+  <path d="M53 34 L67 34 L82 44 L74 82 L60 92 L46 82 L38 44 Z" fill="rgba(55, 129, 252, 0.28)" stroke="#3781FC" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="60" y1="36" x2="60" y2="90" stroke="#3781FC" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+  <!-- Deltoides posteriores -->
+  <path d="M38 41 C31 41 27 46 27 53 L36 53 Z" fill="rgba(55, 129, 252, 0.28)" stroke="#3781FC" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M82 41 C89 41 93 46 93 53 L84 53 Z" fill="rgba(55, 129, 252, 0.28)" stroke="#3781FC" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Bíceps (contorno lateral dos braços) -->
+  <ellipse cx="27" cy="64" rx="4.5" ry="10" transform="rotate(8 27 64)" fill="rgba(55, 129, 252, 0.28)" stroke="#3781FC" stroke-width="1.6"/>
+  <ellipse cx="93" cy="64" rx="4.5" ry="10" transform="rotate(-8 93 64)" fill="rgba(55, 129, 252, 0.28)" stroke="#3781FC" stroke-width="1.6"/>
+</svg>

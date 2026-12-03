@@ -65,7 +65,7 @@ export default async function SettingsView() {
       <p class="settings-help">Edita o ficheiro data/treinos.json para alterar treinos, exercícios e GIFs.</p>
     </div>
 
-    <div class="footer-credits">Criado por power_will</div>
+    <div class="footer-credits">GA · Guilherme Alves · MyHome</div>
   `;
 
   container.querySelector('#back-btn').addEventListener('click', () => navigateTo('home'));
@@ -96,7 +96,7 @@ export default async function SettingsView() {
     Notification.requestPermission().then((permission) => {
       if (permission === 'granted') {
         notifStatusText.textContent = 'Ativadas';
-        new Notification('Gym App', {
+        new Notification('Gym · MyHome', {
           body: 'Notificações ativadas.',
           icon: 'img/2.png'
         });
